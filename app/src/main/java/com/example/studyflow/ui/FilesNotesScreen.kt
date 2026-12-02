@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Create
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -43,9 +44,11 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add Note / File")
-            }
+            ExtendedFloatingActionButton(
+                onClick = { showDialog = true },
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text("Add Note / File") }
+            )
         }
     ) { padding ->
         Column(
@@ -61,26 +64,34 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 12.dp)
+                    .padding(bottom = 16.dp),
+                shape = MaterialTheme.shapes.medium
             )
 
             Text(
-                text = "Notes & Uploaded Materials (PDF, DOCX, PPTX)",
+                text = "Notes & Uploaded Materials",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(bottom = 8.dp)
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(bottom = 12.dp)
             )
 
             if (filteredNotes.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No notes or files found. Tap + to attach or write notes.", color = Color.Gray)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Default.Create, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("No notes or files found. Tap 'Add Note / File'.", color = Color.Gray)
+                    }
                 }
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(filteredNotes) { note ->
                         Card(
-                            elevation = CardDefaults.cardElevation(2.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            elevation = CardDefaults.cardElevation(3.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Row(
@@ -93,9 +104,20 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
                                         Icon(Icons.Default.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
                                     }
                                 }
-                                Text(text = "Subject: ${note.subject}", fontSize = 13.sp, color = MaterialTheme.colorScheme.secondary)
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(text = note.content, fontSize = 14.sp)
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = MaterialTheme.shapes.small
+                                ) {
+                                    Text(
+                                        text = note.subject,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(text = note.content, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -106,27 +128,30 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
         if (showDialog) {
             AlertDialog(
                 onDismissRequest = { showDialog = false },
-                title = { Text("Add Subject Note / File") },
+                title = { Text("Add Subject Note / File", fontWeight = FontWeight.Bold) },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedTextField(
                             value = title,
                             onValueChange = { title = it },
                             label = { Text("Title / File Name") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = subject,
                             onValueChange = { subject = it },
                             label = { Text("Subject Folder") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = content,
                             onValueChange = { content = it },
                             label = { Text("Notes / Summary / File text") },
                             modifier = Modifier.fillMaxWidth(),
-                            minLines = 3
+                            minLines = 3,
+                            shape = MaterialTheme.shapes.medium
                         )
                     }
                 },
@@ -140,7 +165,7 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
                             showDialog = false
                         }
                     }) {
-                        Text("Save")
+                        Text("Save Note")
                     }
                 },
                 dismissButton = {

@@ -1,6 +1,5 @@
 package com.example.studyflow.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -8,6 +7,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -45,9 +46,11 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add Class")
-            }
+            ExtendedFloatingActionButton(
+                onClick = { showAddDialog = true },
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text("Add Class") }
+            )
         }
     ) { padding ->
         Column(
@@ -61,44 +64,52 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 12.dp)
+                        .padding(bottom = 12.dp),
+                    shape = MaterialTheme.shapes.medium
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(12.dp),
+                            .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = overlapWarning!!,
                             color = MaterialTheme.colorScheme.onErrorContainer,
-                            modifier = Modifier.weight(1.8f),
+                            modifier = Modifier.weight(1f),
                             fontSize = 14.sp
                         )
                         TextButton(onClick = { viewModel.clearOverlapWarning() }) {
-                            Text("Dismiss")
+                            Text("Dismiss", color = MaterialTheme.colorScheme.onErrorContainer)
                         }
                     }
                 }
             }
 
             Text(
-                text = "Your Weekly Schedule (OCR & Manual)",
+                text = "Weekly Academic Schedule",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(bottom = 8.dp)
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(bottom = 12.dp)
             )
 
             if (timetableList.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No classes scheduled yet. Tap + or OCR icon to import.", color = Color.Gray)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Default.DateRange, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("No classes scheduled yet. Tap 'Add Class' or OCR refresh.", color = Color.Gray)
+                    }
                 }
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(timetableList) { item ->
                         Card(
-                            elevation = CardDefaults.cardElevation(2.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            elevation = CardDefaults.cardElevation(3.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         ) {
                             Row(
                                 modifier = Modifier
@@ -108,10 +119,32 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                        shape = MaterialTheme.shapes.small
+                                    ) {
+                                        Text(
+                                            text = item.dayOfWeek.uppercase(),
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(6.dp))
                                     Text(text = item.subjectName, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                     Spacer(modifier = Modifier.height(4.dp))
-                                    Text(text = "${item.dayOfWeek} • ${item.startTime} - ${item.endTime}", fontSize = 14.sp, color = MaterialTheme.colorScheme.secondary)
-                                    Text(text = "Location: ${item.roomNumber}", fontSize = 13.sp, color = Color.Gray)
+                                    Text(
+                                        text = "🕒 ${item.startTime} - ${item.endTime}",
+                                        fontSize = 14.sp,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(14.dp), tint = Color.Gray)
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(text = item.roomNumber, fontSize = 13.sp, color = Color.Gray)
+                                    }
                                 }
                                 IconButton(onClick = { viewModel.deleteTimetable(item) }) {
                                     Icon(Icons.Default.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
@@ -126,38 +159,43 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
         if (showAddDialog) {
             AlertDialog(
                 onDismissRequest = { showAddDialog = false },
-                title = { Text("Add Class Schedule") },
+                title = { Text("Add Class Schedule", fontWeight = FontWeight.Bold) },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedTextField(
                             value = subjectName,
                             onValueChange = { subjectName = it },
                             label = { Text("Subject Name") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = dayOfWeek,
                             onValueChange = { dayOfWeek = it },
                             label = { Text("Day of Week (e.g. Monday)") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = startTime,
                             onValueChange = { startTime = it },
                             label = { Text("Start Time (e.g. 09:00 AM)") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = endTime,
                             onValueChange = { endTime = it },
                             label = { Text("End Time (e.g. 10:30 AM)") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = roomNumber,
                             onValueChange = { roomNumber = it },
                             label = { Text("Room / Location") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                     }
                 },
@@ -169,7 +207,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                             showAddDialog = false
                         }
                     }) {
-                        Text("Add")
+                        Text("Add Class")
                     }
                 },
                 dismissButton = {

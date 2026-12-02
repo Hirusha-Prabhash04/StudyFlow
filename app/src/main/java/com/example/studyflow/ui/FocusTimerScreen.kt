@@ -19,7 +19,7 @@ fun FocusTimerScreen(viewModel: StudyFlowViewModel) {
     val totalMinutes by viewModel.totalMinutes.collectAsState()
 
     var timerRunning by remember { mutableStateOf(false) }
-    var secondsLeft by remember { mutableStateOf(25 * 60) } // 25 min pomodoro
+    var secondsLeft by remember { mutableStateOf(25 * 60) }
     var selectedSubject by remember { mutableStateOf("Data Structures") }
 
     val level = (totalXp / 500) + 1
@@ -62,63 +62,83 @@ fun FocusTimerScreen(viewModel: StudyFlowViewModel) {
             // Gamification Header Card
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large
             ) {
-                Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = "Level $level Scholar", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(text = "🏆 Level $level Scholar", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.onSecondaryContainer)
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(text = "Total XP: $totalXp • Total Study Time: $totalMinutes mins", fontSize = 14.sp)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = "Total XP: $totalXp • Study Time: $totalMinutes mins", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Spacer(modifier = Modifier.height(12.dp))
                     LinearProgressIndicator(
                         progress = { xpInLevel / 500f },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp),
+                        color = MaterialTheme.colorScheme.primary
                     )
-                    Text(text = "$xpInLevel / 500 XP to Level ${level + 1}", fontSize = 12.sp, color = Color.DarkGray, modifier = Modifier.padding(top = 4.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(text = "$xpInLevel / 500 XP to Level ${level + 1}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSecondaryContainer)
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
-            Text(text = "Focus Subject: $selectedSubject", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(text = "Focus Subject: $selectedSubject", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
 
-            // Timer Display
+            // Timer Display Card
             Card(
-                elevation = CardDefaults.cardElevation(4.dp),
-                modifier = Modifier.size(220.dp),
+                elevation = CardDefaults.cardElevation(6.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier.size(240.dp),
                 shape = MaterialTheme.shapes.extraLarge
             ) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = timeFormatted,
-                        fontSize = 48.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = timeFormatted,
+                            fontSize = 54.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = if (timerRunning) "🔥 Focus session active..." else "⏸️ Paused",
+                            fontSize = 14.sp,
+                            color = Color.Gray
+                        )
+                    }
                 }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Button(
                     onClick = { timerRunning = !timerRunning },
-                    colors = ButtonDefaults.buttonColors(containerColor = if (timerRunning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                    colors = ButtonDefaults.buttonColors(containerColor = if (timerRunning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary),
+                    shape = MaterialTheme.shapes.medium
                 ) {
                     Text(if (timerRunning) "Pause Focus" else "Start Focus Session")
                 }
-                OutlinedButton(onClick = {
-                    timerRunning = false
-                    secondsLeft = 25 * 60
-                }) {
+                OutlinedButton(
+                    onClick = {
+                        timerRunning = false
+                        secondsLeft = 25 * 60
+                    },
+                    shape = MaterialTheme.shapes.medium
+                ) {
                     Text("Reset")
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            // Quick Complete / Test Session Button (Adds 25 mins instantly)
-            OutlinedButton(onClick = {
-                viewModel.recordStudySession(selectedSubject, 25)
-            }) {
-                Text("Complete 25m Session Now (+375 XP)")
+            OutlinedButton(
+                onClick = {
+                    viewModel.recordStudySession(selectedSubject, 25)
+                },
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Text("⚡ Complete 25m Session Now (+375 XP)")
             }
         }
     }

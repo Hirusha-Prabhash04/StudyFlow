@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -36,9 +37,11 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add Assignment")
-            }
+            ExtendedFloatingActionButton(
+                onClick = { showDialog = true },
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text("Add Assignment") }
+            )
         }
     ) { padding ->
         Column(
@@ -50,20 +53,27 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
             Text(
                 text = "Deadlines & Milestones",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(bottom = 8.dp)
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(bottom = 12.dp)
             )
 
             if (assignments.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No assignments added yet. Tap + to create one.", color = Color.Gray)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("No assignments added yet. Tap 'Add Assignment'.", color = Color.Gray)
+                    }
                 }
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(assignments) { item ->
                         Card(
-                            elevation = CardDefaults.cardElevation(2.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            elevation = CardDefaults.cardElevation(3.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Row(
@@ -87,7 +97,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                                 fontSize = 16.sp,
                                                 color = if (item.isCompleted) Color.Gray else MaterialTheme.colorScheme.onSurface
                                             )
-                                            Text(text = "Subject: ${item.subject}", fontSize = 13.sp, color = MaterialTheme.colorScheme.secondary)
+                                            Text(text = item.subject, fontSize = 13.sp, color = MaterialTheme.colorScheme.secondary)
                                         }
                                     }
                                     IconButton(onClick = { viewModel.deleteAssignment(item) }) {
@@ -98,13 +108,27 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(text = "Due: ${item.dueDate}", fontSize = 12.sp, color = Color.Gray)
-                                    AssistChip(onClick = {}, label = { Text(item.priority) })
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = MaterialTheme.shapes.small
+                                    ) {
+                                        Text(
+                                            text = "📅 Due: ${item.dueDate}",
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            fontSize = 12.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    AssistChip(
+                                        onClick = {},
+                                        label = { Text(item.priority) }
+                                    )
                                 }
 
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 LinearProgressIndicator(
                                     progress = { item.progressPercentage / 100f },
                                     modifier = Modifier.fillMaxWidth()
@@ -125,32 +149,36 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
         if (showDialog) {
             AlertDialog(
                 onDismissRequest = { showDialog = false },
-                title = { Text("Add New Assignment") },
+                title = { Text("Add New Assignment", fontWeight = FontWeight.Bold) },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedTextField(
                             value = title,
                             onValueChange = { title = it },
                             label = { Text("Assignment Title") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = subject,
                             onValueChange = { subject = it },
                             label = { Text("Subject") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = dueDate,
                             onValueChange = { dueDate = it },
                             label = { Text("Due Date (YYYY-MM-DD)") },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                         OutlinedTextField(
                             value = priority,
                             onValueChange = { priority = it },
-                            label = { Text("Priority (High/Medium/Low)") },
-                            modifier = Modifier.fillMaxWidth()
+                            label = { Text("Priority (High / Medium / Low)") },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium
                         )
                     }
                 },
@@ -163,7 +191,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                             showDialog = false
                         }
                     }) {
-                        Text("Save")
+                        Text("Save Assignment")
                     }
                 },
                 dismissButton = {
