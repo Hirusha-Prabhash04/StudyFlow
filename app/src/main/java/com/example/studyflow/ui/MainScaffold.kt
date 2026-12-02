@@ -22,11 +22,11 @@ import androidx.navigation.compose.rememberNavController
 import com.example.studyflow.viewmodel.StudyFlowViewModel
 
 sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    object Timetable : Screen("timetable", "Timetable", Icons.Default.DateRange)
-    object Assignments : Screen("assignments", "Assignments", Icons.Default.CheckCircle)
-    object FilesNotes : Screen("files_notes", "Notes & Files", Icons.Default.Create)
-    object AiAssistant : Screen("ai_assistant", "AI Assistant", Icons.Default.Star)
-    object FocusTimer : Screen("focus_timer", "Focus & XP", Icons.Default.PlayArrow)
+    object Timetable : Screen("timetable", "Schedule", Icons.Default.DateRange)
+    object Assignments : Screen("assignments", "Tasks", Icons.Default.CheckCircle)
+    object FilesNotes : Screen("files_notes", "Notes", Icons.Default.Create)
+    object AiAssistant : Screen("ai_assistant", "AI Tools", Icons.Default.Star)
+    object FocusTimer : Screen("focus_timer", "Focus", Icons.Default.PlayArrow)
 }
 
 @Composable
@@ -44,7 +44,7 @@ fun MainScaffold(viewModel: StudyFlowViewModel) {
         bottomBar = {
             NavigationBar(
                 containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 8.dp
+                tonalElevation = 12.dp
             ) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
@@ -54,7 +54,7 @@ fun MainScaffold(viewModel: StudyFlowViewModel) {
 
                     NavigationBarItem(
                         icon = { Icon(screen.icon, contentDescription = screen.title) },
-                        label = { Text(screen.title, fontSize = 11.sp, fontWeight = FontWeight.Medium) },
+                        label = { Text(screen.title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) },
                         selected = selected,
                         onClick = {
                             navController.navigate(screen.route) {
