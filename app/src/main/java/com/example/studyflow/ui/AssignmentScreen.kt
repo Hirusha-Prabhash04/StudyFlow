@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -32,6 +33,10 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
     var priority by remember { mutableStateOf("Medium") }
     var selectedFilter by remember { mutableStateOf("All") }
 
+    // Dropdown state for priority selection
+    var expandedPriority by remember { mutableStateOf(false) }
+    val priorityOptions = listOf("High", "Medium", "Low")
+
     val filters = listOf("All", "Pending", "Completed", "High Priority")
 
     val filteredAssignments = when (selectedFilter) {
@@ -44,7 +49,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Assignment & Deadline Tracker", fontWeight = FontWeight.Bold) },
+                title = { Text("Assignments & Deadlines", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             )
         },
@@ -54,7 +59,8 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
                 text = { Text("Add Assignment") },
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = RoundedCornerShape(16.dp)
             )
         }
     ) { padding ->
@@ -82,7 +88,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
             }
 
             Text(
-                text = "Deadlines & Milestones",
+                text = "Trackers & Milestones",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -107,7 +113,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
+                            shape = RoundedCornerShape(16.dp)
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Row(
@@ -147,7 +153,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                 ) {
                                     Surface(
                                         color = MaterialTheme.colorScheme.surfaceVariant,
-                                        shape = MaterialTheme.shapes.small
+                                        shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Text(
                                             text = "📅 Due: ${item.dueDate}",
@@ -156,22 +162,43 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
-                                    AssistChip(
-                                        onClick = {},
-                                        label = { Text(item.priority) }
-                                    )
+                                    val priorityColor = when (item.priority.lowercase()) {
+                                        "high" -> MaterialTheme.colorScheme.errorContainer
+                                        "medium" -> MaterialTheme.colorScheme.tertiaryContainer
+                                        else -> MaterialTheme.colorScheme.primaryContainer
+                                    }
+                                    Surface(
+                                        color = priorityColor,
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) {
+                                        Text(
+                                            text = "🔥 ${item.priority} Priority",
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
                                 }
 
-                                Spacer(modifier = Modifier.height(8.dp))
-                                LinearProgressIndicator(
-                                    progress = { item.progressPercentage / 100f },
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                Spacer(modifier = Modifier.height(10.dp))
+                                // Interactive Progress Slider
                                 Text(
                                     text = "Progress: ${item.progressPercentage}%",
                                     fontSize = 12.sp,
-                                    color = Color.Gray,
-                                    modifier = Modifier.padding(top = 4.dp)
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.Gray
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Slider(
+                                    value = item.progressPercentage.toFloat(),
+                                    onValueChange = { newVal ->
+                                        val p = newVal.toInt()
+                                        val updated = AssignmentEntity(item.title, item.subject, item.dueDate, item.priority, p, p == 100)
+                                        updated.id = item.id
+                                        viewModel.updateAssignment(updated)
+                                    },
+                                    valueRange = 0f..100f,
+                                    steps = 9
                                 )
                             }
                         }
@@ -184,6 +211,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
             AlertDialog(
                 onDismissRequest = { showDialog = false },
                 title = { Text("Add New Assignment", fontWeight = FontWeight.Bold) },
+                shape = RoundedCornerShape(24.dp),
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedTextField(
@@ -191,40 +219,69 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                             onValueChange = { title = it },
                             label = { Text("Assignment Title") },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
+                            shape = RoundedCornerShape(14.dp)
                         )
                         OutlinedTextField(
                             value = subject,
                             onValueChange = { subject = it },
                             label = { Text("Subject") },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
+                            shape = RoundedCornerShape(14.dp)
                         )
                         OutlinedTextField(
                             value = dueDate,
                             onValueChange = { dueDate = it },
                             label = { Text("Due Date (YYYY-MM-DD)") },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
+                            shape = RoundedCornerShape(14.dp)
                         )
-                        OutlinedTextField(
-                            value = priority,
-                            onValueChange = { priority = it },
-                            label = { Text("Priority (High / Medium / Low)") },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
-                        )
+
+                        // Dropdown for Priority
+                        ExposedDropdownMenuBox(
+                            expanded = expandedPriority,
+                            onExpandedChange = { expandedPriority = !expandedPriority },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            OutlinedTextField(
+                                value = priority,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text("Priority") },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedPriority) },
+                                modifier = Modifier
+                                    .menuAnchor()
+                                    .fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            ExposedDropdownMenu(
+                                expanded = expandedPriority,
+                                onDismissRequest = { expandedPriority = false }
+                            ) {
+                                priorityOptions.forEach { option ->
+                                    DropdownMenuItem(
+                                        text = { Text(option) },
+                                        onClick = {
+                                            priority = option
+                                            expandedPriority = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
                     }
                 },
                 confirmButton = {
-                    Button(onClick = {
-                        if (title.isNotBlank()) {
-                            viewModel.addAssignment(title, subject, dueDate, priority)
-                            title = ""
-                            subject = ""
-                            showDialog = false
-                        }
-                    }) {
+                    Button(
+                        onClick = {
+                            if (title.isNotBlank()) {
+                                viewModel.addAssignment(title, subject, dueDate, priority)
+                                title = ""
+                                subject = ""
+                                showDialog = false
+                            }
+                        },
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
                         Text("Save Assignment")
                     }
                 },
