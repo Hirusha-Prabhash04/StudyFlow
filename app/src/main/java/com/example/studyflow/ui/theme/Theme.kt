@@ -52,7 +52,9 @@ fun StudyFlowTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colors = if (darkTheme) DarkColors else LightColors
+    val systemDark = isSystemInDarkTheme()
+    val activeDark = darkTheme || systemDark
+    val colors = if (activeDark) DarkColors else LightColors
 
     MaterialTheme(
         colorScheme = colors,
