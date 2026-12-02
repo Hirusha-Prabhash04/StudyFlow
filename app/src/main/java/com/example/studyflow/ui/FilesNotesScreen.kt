@@ -47,7 +47,9 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
             ExtendedFloatingActionButton(
                 onClick = { showDialog = true },
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Add Note / File") }
+                text = { Text("Add Note / File") },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         }
     ) { padding ->

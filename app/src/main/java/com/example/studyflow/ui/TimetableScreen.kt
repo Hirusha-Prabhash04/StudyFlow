@@ -3,6 +3,8 @@ package com.example.studyflow.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -32,6 +34,15 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
     var startTime by remember { mutableStateOf("09:00 AM") }
     var endTime by remember { mutableStateOf("10:30 AM") }
     var roomNumber by remember { mutableStateOf("Room 101") }
+    var selectedDayFilter by remember { mutableStateOf("All") }
+
+    val days = listOf("All", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+    val filteredList = if (selectedDayFilter == "All") {
+        timetableList
+    } else {
+        timetableList.filter { it.dayOfWeek.equals(selectedDayFilter, ignoreCase = true) }
+    }
 
     Scaffold(
         topBar = {
@@ -49,7 +60,9 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
             ExtendedFloatingActionButton(
                 onClick = { showAddDialog = true },
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Add Class") }
+                text = { Text("Add Class") },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         }
     ) { padding ->
@@ -86,20 +99,37 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 }
             }
 
+            // Day Filter Chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                days.forEach { day ->
+                    FilterChip(
+                        selected = selectedDayFilter == day,
+                        onClick = { selectedDayFilter = day },
+                        label = { Text(day) }
+                    )
+                }
+            }
+
             Text(
-                text = "Weekly Academic Schedule",
+                text = if (selectedDayFilter == "All") "Weekly Academic Schedule" else "$selectedDayFilter Classes",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(bottom = 12.dp)
             )
 
-            if (timetableList.isEmpty()) {
+            if (filteredList.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.DateRange, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No classes scheduled yet. Tap 'Add Class' or OCR refresh.", color = Color.Gray)
+                        Text("No classes found for $selectedDayFilter.", color = Color.Gray)
                     }
                 }
             } else {
@@ -107,7 +137,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
-                    items(timetableList, key = { it.id }) { item ->
+                    items(filteredList, key = { it.id }) { item ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

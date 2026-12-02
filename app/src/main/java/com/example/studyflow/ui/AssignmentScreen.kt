@@ -3,6 +3,8 @@ package com.example.studyflow.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -28,11 +30,21 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
     var subject by remember { mutableStateOf("") }
     var dueDate by remember { mutableStateOf("2025-03-30") }
     var priority by remember { mutableStateOf("Medium") }
+    var selectedFilter by remember { mutableStateOf("All") }
+
+    val filters = listOf("All", "Pending", "Completed", "High Priority")
+
+    val filteredAssignments = when (selectedFilter) {
+        "Pending" -> assignments.filter { !it.isCompleted }
+        "Completed" -> assignments.filter { it.isCompleted }
+        "High Priority" -> assignments.filter { it.priority.equals("High", true) }
+        else -> assignments
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Assignment Tracker", fontWeight = FontWeight.Bold) },
+                title = { Text("Assignment & Deadline Tracker", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             )
         },
@@ -40,7 +52,9 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
             ExtendedFloatingActionButton(
                 onClick = { showDialog = true },
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Add Assignment") }
+                text = { Text("Add Assignment") },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         }
     ) { padding ->
@@ -50,6 +64,23 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                 .padding(padding)
                 .padding(16.dp)
         ) {
+            // Filter Chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                filters.forEach { filter ->
+                    FilterChip(
+                        selected = selectedFilter == filter,
+                        onClick = { selectedFilter = filter },
+                        label = { Text(filter) }
+                    )
+                }
+            }
+
             Text(
                 text = "Deadlines & Milestones",
                 style = MaterialTheme.typography.titleMedium,
@@ -58,12 +89,12 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                 modifier = Modifier.padding(bottom = 12.dp)
             )
 
-            if (assignments.isEmpty()) {
+            if (filteredAssignments.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No assignments added yet. Tap 'Add Assignment'.", color = Color.Gray)
+                        Text("No assignments found for $selectedFilter.", color = Color.Gray)
                     }
                 }
             } else {
@@ -71,7 +102,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
-                    items(assignments, key = { it.id }) { item ->
+                    items(filteredAssignments, key = { it.id }) { item ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

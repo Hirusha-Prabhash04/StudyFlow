@@ -55,7 +55,7 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                     selected = selectedTool == "Summarize PDF",
                     onClick = {
                         selectedTool = "Summarize PDF"
-                        aiResponse = "🤖 AI Summary: Key takeaways from uploaded lecture slides:\n• Core definitions and architectural principles\n• Algorithmic complexity and performance tradeoffs\n• Practice testing is proven highly effective for retention."
+                        aiResponse = "AI Summary: Key takeaways from uploaded lecture slides:\n• Core definitions and architectural principles\n• Algorithmic complexity and performance tradeoffs\n• Practice testing is proven highly effective for retention."
                     },
                     label = { Text("📄 Summarize") }
                 )
@@ -63,7 +63,7 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                     selected = selectedTool == "OCR Extract",
                     onClick = {
                         selectedTool = "OCR Extract"
-                        aiResponse = "🔍 OCR Text Extraction Result:\n[Scanned Document]: Chapter 4 - Advanced Data Structures and Balanced Search Trees."
+                        aiResponse = "OCR Text Extraction Result:\n[Scanned Document]: Chapter 4 - Advanced Data Structures and Balanced Search Trees."
                     },
                     label = { Text("📷 OCR Scan") }
                 )
@@ -80,7 +80,7 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                 Button(
                     onClick = {
                         if (conceptQuery.isNotBlank()) {
-                            aiResponse = "🤖 AI Explanation for '$conceptQuery':\nThis is a fundamental concept in computer science. It operates by systematically evaluating states or nodes with optimal time complexity. Practice testing this concept helps cement long-term understanding."
+                            aiResponse = "AI Explanation for '$conceptQuery':\nThis is a fundamental concept in computer science. It operates by systematically evaluating states or nodes with optimal time complexity. Practice testing this concept helps cement long-term understanding."
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
