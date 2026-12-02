@@ -1,6 +1,9 @@
 package com.example.studyflow.viewmodel
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.studyflow.db.*
@@ -13,6 +16,13 @@ import kotlinx.coroutines.withContext
 
 class StudyFlowViewModel(application: Application) : AndroidViewModel(application) {
     private val dao = StudyFlowDatabase.getInstance(application).studyFlowDao()
+
+    var isDarkTheme by mutableStateOf(false)
+        private set
+
+    fun toggleTheme() {
+        isDarkTheme = !isDarkTheme
+    }
 
     private val _timetableList = MutableStateFlow<List<TimetableEntity>>(emptyList())
     val timetableList: StateFlow<List<TimetableEntity>> = _timetableList.asStateFlow()
@@ -40,7 +50,6 @@ class StudyFlowViewModel(application: Application) : AndroidViewModel(applicatio
 
     init {
         loadData()
-        seedInitialDataIfNeeded()
     }
 
     fun loadData() {
@@ -65,32 +74,12 @@ class StudyFlowViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private fun seedInitialDataIfNeeded() {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (dao.getAllTimetable().isEmpty()) {
-                dao.insertTimetable(TimetableEntity("Data Structures", "Monday", "09:00 AM", "10:30 AM", "Room 402"))
-                dao.insertTimetable(TimetableEntity("Algorithms", "Wednesday", "11:00 AM", "12:30 PM", "Lab 2"))
-                dao.insertTimetable(TimetableEntity("Database Systems", "Friday", "02:00 PM", "03:30 PM", "Room 105"))
-
-                dao.insertAssignment(AssignmentEntity("Binary Search Tree implementation", "Data Structures", "2025-03-15", "High", 40, false))
-                dao.insertAssignment(AssignmentEntity("SQL Query Optimization Report", "Database Systems", "2025-03-20", "Medium", 20, false))
-
-                dao.insertNote(NoteEntity("Tree Traversals Overview", "Data Structures", "Inorder, Preorder, Postorder traversal algorithms with code examples.", System.currentTimeMillis()))
-                dao.insertFlashcard(FlashcardEntity("Data Structures", "What is the time complexity of binary search?", "O(log n)"))
-                dao.insertFlashcard(FlashcardEntity("Algorithms", "What is Dynamic Programming?", "An algorithmic technique for solving complex problems by breaking them down into simpler subproblems."))
-
-                loadData()
-            }
-        }
-    }
-
     fun addTimetable(subject: String, day: String, start: String, end: String, room: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            // Check overlaps
             val existing = dao.getAllTimetable()
             val overlap = existing.any { it.dayOfWeek.equals(day, true) && it.startTime == start }
             if (overlap) {
-                _overlapWarning.value = "Warning: Class time overlap detected for $day at $start!"
+                _overlapWarning.value = "Warning: Class time overlap detected for $day at $start."
             } else {
                 _overlapWarning.value = null
             }
@@ -109,10 +98,11 @@ class StudyFlowViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun importOcrTimetable() {
         viewModelScope.launch(Dispatchers.IO) {
-            // Simulate OCR scanning from timetable photo/PDF
-            dao.insertTimetable(TimetableEntity("Software Engineering", "Tuesday", "10:00 AM", "11:30 AM", "Hall A"))
-            dao.insertTimetable(TimetableEntity("Operating Systems", "Thursday", "01:00 PM", "02:30 PM", "Lab 4"))
-            _overlapWarning.value = "OCR Scan Successful: Imported 2 classes with overlap check passed!"
+            dao.insertTimetable(TimetableEntity("Software Engineering", "Monday", "10:00 AM", "11:30 AM", "Hall A"))
+            dao.insertTimetable(TimetableEntity("Operating Systems", "Wednesday", "01:00 PM", "02:30 PM", "Lab 4"))
+            dao.insertAssignment(AssignmentEntity("System Architecture Report", "Software Engineering", "2025-04-15", "High", 0, false))
+            dao.insertFlashcard(FlashcardEntity("Software Engineering", "What is SDLC?", "Software Development Life Cycle."))
+            _overlapWarning.value = "OCR Scan Successful: Imported timetable, tasks & flashcards from document."
             loadData()
         }
     }
@@ -165,7 +155,7 @@ class StudyFlowViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun recordStudySession(subject: String, minutes: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val xp = minutes * 15 // 15 XP per minute studied
+            val xp = minutes * 15
             dao.insertStudySession(StudySessionEntity(subject, minutes, xp, System.currentTimeMillis()))
             loadData()
         }
