@@ -130,7 +130,8 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
                     items(flashcards, key = { it.id }) { fc ->
                         Card(

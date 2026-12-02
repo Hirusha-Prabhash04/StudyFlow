@@ -103,7 +103,10 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                     }
                 }
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(bottom = 80.dp)
+                ) {
                     items(timetableList, key = { it.id }) { item ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
