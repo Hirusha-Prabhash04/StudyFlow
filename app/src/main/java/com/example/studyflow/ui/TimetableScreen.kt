@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -60,7 +61,10 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 title = { Text("StudyFlow Dashboard", fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { viewModel.toggleTheme() }) {
-                        Icon(Icons.Default.Settings, contentDescription = "Toggle Dark Mode")
+                        Icon(
+                            imageVector = if (viewModel.isDarkTheme) Icons.Default.Star else Icons.Default.Settings,
+                            contentDescription = if (viewModel.isDarkTheme) "Switch to Light Mode" else "Switch to Dark Mode"
+                        )
                     }
                     IconButton(onClick = { viewModel.importOcrTimetable() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Auto OCR Scan")
