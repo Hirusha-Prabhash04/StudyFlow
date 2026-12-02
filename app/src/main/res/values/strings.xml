@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">StudyFlow</string>
+    <string name="title_timetable">Smart Timetable</string>
+    <string name="title_assignments">Assignments</string>
+    <string name="title_notes">Subject Notes</string>
+    <string name="title_ai_assistant">AI Assistant</string>
+    <string name="title_focus_timer">Focus Timer &amp; XP</string>
+</resources>
