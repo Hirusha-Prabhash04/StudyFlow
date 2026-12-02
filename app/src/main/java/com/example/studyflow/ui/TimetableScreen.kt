@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -40,6 +41,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
     var endTime by remember { mutableStateOf("10:30 AM") }
     var roomNumber by remember { mutableStateOf("Room 101") }
     var selectedDayFilter by remember { mutableStateOf("All") }
+    var showMenu by remember { mutableStateOf(false) }
 
     val days = listOf("All", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
@@ -62,6 +64,21 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                     }
                     IconButton(onClick = { viewModel.importOcrTimetable() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Auto OCR Scan")
+                    }
+                    IconButton(onClick = { showMenu = true }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "More Options")
+                    }
+                    DropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Clear All Data") },
+                            onClick = {
+                                showMenu = false
+                                viewModel.clearAllData()
+                            }
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)

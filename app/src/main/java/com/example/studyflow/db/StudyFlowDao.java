@@ -60,4 +60,19 @@ public interface StudyFlowDao {
 
     @Query("SELECT * FROM study_sessions ORDER BY timestamp DESC")
     List<StudySessionEntity> getAllStudySessions();
+
+    @Query("DELETE FROM timetable")
+    void clearTimetable();
+
+    @Query("DELETE FROM assignments")
+    void clearAssignments();
+
+    @Query("DELETE FROM notes")
+    void clearNotes();
+
+    @Query("DELETE FROM flashcards")
+    void clearFlashcards();
+
+    @Query("DELETE FROM study_sessions")
+    void clearStudySessions();
 }

@@ -160,4 +160,15 @@ class StudyFlowViewModel(application: Application) : AndroidViewModel(applicatio
             loadData()
         }
     }
+
+    fun clearAllData() {
+        viewModelScope.launch(Dispatchers.IO) {
+            dao.clearTimetable()
+            dao.clearAssignments()
+            dao.clearNotes()
+            dao.clearFlashcards()
+            dao.clearStudySessions()
+            loadData()
+        }
+    }
 }

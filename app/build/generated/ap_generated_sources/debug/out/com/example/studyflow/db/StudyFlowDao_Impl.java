@@ -6,6 +6,7 @@ import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
@@ -42,6 +43,16 @@ public final class StudyFlowDao_Impl implements StudyFlowDao {
   private final EntityDeletionOrUpdateAdapter<FlashcardEntity> __deletionAdapterOfFlashcardEntity;
 
   private final EntityDeletionOrUpdateAdapter<AssignmentEntity> __updateAdapterOfAssignmentEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfClearTimetable;
+
+  private final SharedSQLiteStatement __preparedStmtOfClearAssignments;
+
+  private final SharedSQLiteStatement __preparedStmtOfClearNotes;
+
+  private final SharedSQLiteStatement __preparedStmtOfClearFlashcards;
+
+  private final SharedSQLiteStatement __preparedStmtOfClearStudySessions;
 
   public StudyFlowDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -286,6 +297,46 @@ public final class StudyFlowDao_Impl implements StudyFlowDao {
         statement.bindLong(8, entity.id);
       }
     };
+    this.__preparedStmtOfClearTimetable = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM timetable";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfClearAssignments = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM assignments";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfClearNotes = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM notes";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfClearFlashcards = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM flashcards";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfClearStudySessions = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM study_sessions";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -410,6 +461,91 @@ public final class StudyFlowDao_Impl implements StudyFlowDao {
       __db.setTransactionSuccessful();
     } finally {
       __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void clearTimetable() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearTimetable.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearTimetable.release(_stmt);
+    }
+  }
+
+  @Override
+  public void clearAssignments() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearAssignments.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearAssignments.release(_stmt);
+    }
+  }
+
+  @Override
+  public void clearNotes() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearNotes.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearNotes.release(_stmt);
+    }
+  }
+
+  @Override
+  public void clearFlashcards() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearFlashcards.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearFlashcards.release(_stmt);
+    }
+  }
+
+  @Override
+  public void clearStudySessions() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearStudySessions.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearStudySessions.release(_stmt);
     }
   }
 
