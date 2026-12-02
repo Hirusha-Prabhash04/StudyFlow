@@ -86,7 +86,7 @@ fun FilesNotesScreen(viewModel: StudyFlowViewModel) {
                 }
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(filteredNotes) { note ->
+                    items(filteredNotes, key = { it.id }) { note ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

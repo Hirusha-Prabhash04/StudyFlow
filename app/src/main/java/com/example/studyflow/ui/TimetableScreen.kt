@@ -104,7 +104,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 }
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(timetableList) { item ->
+                    items(timetableList, key = { it.id }) { item ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

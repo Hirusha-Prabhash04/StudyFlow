@@ -68,7 +68,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                 }
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(assignments) { item ->
+                    items(assignments, key = { it.id }) { item ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

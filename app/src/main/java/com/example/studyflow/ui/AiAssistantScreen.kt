@@ -132,7 +132,7 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    items(flashcards) { fc ->
+                    items(flashcards, key = { it.id }) { fc ->
                         Card(
                             elevation = CardDefaults.cardElevation(3.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
