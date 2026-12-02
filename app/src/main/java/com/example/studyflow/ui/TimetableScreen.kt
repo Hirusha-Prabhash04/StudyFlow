@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,6 +28,7 @@ import com.example.studyflow.viewmodel.StudyFlowViewModel
 fun TimetableScreen(viewModel: StudyFlowViewModel) {
     val timetableList by viewModel.timetableList.collectAsState()
     val overlapWarning by viewModel.overlapWarning.collectAsState()
+    val totalXp by viewModel.totalXp.collectAsState()
 
     var showAddDialog by remember { mutableStateOf(false) }
     var subjectName by remember { mutableStateOf("") }
@@ -44,10 +46,12 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
         timetableList.filter { it.dayOfWeek.equals(selectedDayFilter, ignoreCase = true) }
     }
 
+    val level = (totalXp / 500) + 1
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Smart Timetable", fontWeight = FontWeight.Bold) },
+                title = { Text("StudyFlow • Dashboard", fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { viewModel.importOcrTimetable() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Import Timetable OCR")
@@ -72,6 +76,42 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 .padding(padding)
                 .padding(16.dp)
         ) {
+            // Welcome & Stats Banner
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp),
+                shape = MaterialTheme.shapes.large
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(text = "Welcome back, Scholar! 🎓", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = "Level $level Scholar • ${timetableList.size} Classes Registered", fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f))
+                    }
+                    Surface(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.medium
+                    ) {
+                        Icon(
+                            Icons.Default.Notifications,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .padding(10.dp)
+                                .size(24.dp),
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+                }
+            }
+
             if (overlapWarning != null) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
@@ -117,7 +157,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
             }
 
             Text(
-                text = if (selectedDayFilter == "All") "Weekly Academic Schedule" else "$selectedDayFilter Classes",
+                text = if (selectedDayFilter == "All") "Weekly Timetable" else "$selectedDayFilter Schedule",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -129,7 +169,7 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.DateRange, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No classes found for $selectedDayFilter.", color = Color.Gray)
+                        Text("No classes found for $selectedDayFilter. Tap 'Add Class' below.", color = Color.Gray)
                     }
                 }
             } else {
