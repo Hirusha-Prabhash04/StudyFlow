@@ -55,9 +55,8 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("StudyFlow • Hub", fontWeight = FontWeight.Bold) },
+                title = { Text("StudyFlow Dashboard", fontWeight = FontWeight.Bold) },
                 actions = {
-                    // Dark Mode Toggle Button
                     IconButton(onClick = { viewModel.toggleTheme() }) {
                         Icon(Icons.Default.Settings, contentDescription = "Toggle Dark Mode")
                     }
@@ -86,7 +85,6 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Clean Overview Stats Card
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 modifier = Modifier.fillMaxWidth(),
@@ -145,7 +143,6 @@ fun TimetableScreen(viewModel: StudyFlowViewModel) {
                 }
             }
 
-            // Day Filter Chips
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

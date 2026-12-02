@@ -33,7 +33,6 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
     var priority by remember { mutableStateOf("Medium") }
     var selectedFilter by remember { mutableStateOf("All") }
 
-    // Dropdown state for priority selection
     var expandedPriority by remember { mutableStateOf(false) }
     val priorityOptions = listOf("High", "Medium", "Low")
 
@@ -70,7 +69,6 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                 .padding(padding)
                 .padding(16.dp)
         ) {
-            // Filter Chips
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -100,7 +98,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color.Gray)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No assignments found for $selectedFilter.", color = Color.Gray)
+                        Text("No assignments found. Tap 'Add Assignment' below.", color = Color.Gray)
                     }
                 }
             } else {
@@ -156,7 +154,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Text(
-                                            text = "📅 Due: ${item.dueDate}",
+                                            text = "Due: ${item.dueDate}",
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                             fontSize = 12.sp,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -172,7 +170,7 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Text(
-                                            text = "🔥 ${item.priority} Priority",
+                                            text = "${item.priority} Priority",
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
@@ -181,7 +179,6 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                                 }
 
                                 Spacer(modifier = Modifier.height(10.dp))
-                                // Interactive Progress Slider
                                 Text(
                                     text = "Progress: ${item.progressPercentage}%",
                                     fontSize = 12.sp,
@@ -236,7 +233,6 @@ fun AssignmentScreen(viewModel: StudyFlowViewModel) {
                             shape = RoundedCornerShape(14.dp)
                         )
 
-                        // Dropdown for Priority
                         ExposedDropdownMenuBox(
                             expanded = expandedPriority,
                             onExpandedChange = { expandedPriority = !expandedPriority },

@@ -28,7 +28,6 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
     var aiResponse by remember { mutableStateOf("") }
     var selectedTool by remember { mutableStateOf("Explain Concept") }
 
-    // Flashcard game mode state
     var currentFlashcardIndex by remember { mutableStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
 
@@ -56,20 +55,20 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                 FilterChip(
                     selected = selectedTool == "Explain Concept",
                     onClick = { selectedTool = "Explain Concept" },
-                    label = { Text("💡 Explain") }
+                    label = { Text("Explain Concept") }
                 )
                 FilterChip(
                     selected = selectedTool == "Flashcard Game",
                     onClick = { selectedTool = "Flashcard Game"; isFlipped = false },
-                    label = { Text("🃏 Flashcard Game") }
+                    label = { Text("Flashcard Game") }
                 )
                 FilterChip(
                     selected = selectedTool == "Summarize PDF",
                     onClick = {
                         selectedTool = "Summarize PDF"
-                        aiResponse = "🤖 AI Lecture Summary:\n• Core theorems and definitions extracted successfully.\n• Key focus on practice testing and active recall.\n• Flashcards generated automatically for revision."
+                        aiResponse = "AI Lecture Summary:\n• Core theorems and definitions extracted successfully.\n• Key focus on practice testing and active recall.\n• Flashcards generated automatically for revision."
                     },
-                    label = { Text("📄 Summarize") }
+                    label = { Text("Summarize PDF") }
                 )
             }
 
@@ -84,7 +83,7 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                 Button(
                     onClick = {
                         if (conceptQuery.isNotBlank()) {
-                            aiResponse = "🤖 AI Explanation for '$conceptQuery':\n\n1. **Core Definition**: A powerful algorithmic technique used in university computer science to optimize paths.\n2. **How it Works**: Iteratively evaluates neighboring nodes with a priority queue.\n3. **Study Tip**: Practice testing this concept with flashcards for optimal retention."
+                            aiResponse = "AI Explanation for '$conceptQuery':\n\n1. Core Definition: A powerful algorithmic technique used in university computer science to optimize paths.\n2. How it Works: Iteratively evaluates neighboring nodes with a priority queue.\n3. Study Tip: Practice testing this concept with flashcards for optimal retention."
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -173,16 +172,15 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                             },
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text("Next Card ➔")
+                            Text("Next Card")
                         }
                     }
                 }
             } else {
-                // Summarize PDF / OCR Scan View
                 Button(
                     onClick = {
                         viewModel.importOcrTimetable()
-                        aiResponse = "✅ Auto-OCR Document Scan Successful!\n• Extracted 2 new classes from syllabus PDF\n• Created 3 pending assignments\n• Generated 5 practice flashcards"
+                        aiResponse = "Auto-OCR Document Scan Successful:\n• Extracted 2 new classes from syllabus PDF\n• Created 3 pending assignments\n• Generated 5 practice flashcards"
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
@@ -258,9 +256,9 @@ fun AiAssistantScreen(viewModel: StudyFlowViewModel) {
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
-                                Text(text = "❓ ${fc.question}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                Text(text = "Question: ${fc.question}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text(text = "💡 ${fc.answer}", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = "Answer: ${fc.answer}", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
