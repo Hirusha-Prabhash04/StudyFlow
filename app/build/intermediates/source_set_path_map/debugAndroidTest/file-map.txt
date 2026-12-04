@@ -1,0 +1,6 @@
+com.example.studyflow.test.app-annotation-experimental-1.4.0-0 C:\Users\hirus\.gradle\caches\8.9\transforms\be838ab49dfc25deb63aa82f723c70b6\transformed\annotation-experimental-1.4.0\res
+com.example.studyflow.test.app-core-1.7.0-1 C:\Users\hirus\.gradle\caches\8.9\transforms\c8b55961f9ebcae2967ea714b6aa79a2\transformed\core-1.7.0\res
+com.example.studyflow.test.app-androidTest-2 C:\Users\hirus\AndroidStudioProjects\StudyFlow\app\build\generated\res\resValues\androidTest\debug
+com.example.studyflow.test.app-mergeDebugAndroidTestResources-3 C:\Users\hirus\AndroidStudioProjects\StudyFlow\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.studyflow.test.app-mergeDebugAndroidTestResources-4 C:\Users\hirus\AndroidStudioProjects\StudyFlow\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.studyflow.test.app-merged_res-5 C:\Users\hirus\AndroidStudioProjects\StudyFlow\app\build\intermediates\merged_res\debugAndroidTest
