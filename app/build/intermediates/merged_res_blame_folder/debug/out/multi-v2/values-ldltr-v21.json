@@ -4,7 +4,7 @@
             "outputFile": "com.example.studyflow.app-mergeDebugResources-64:/values-ldltr-v21/values-ldltr-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\hirus\\.gradle\\caches\\8.9\\transforms\\7b41050648d5c6cde38ac67c570e5f89\\transformed\\appcompat-1.6.1\\res\\values-ldltr-v21\\values-ldltr-v21.xml",
+                    "source": "C:\\Users\\hirus\\.gradle\\caches\\transforms-3\\7aa3457a20bc377a1973c86c72c4026a\\transformed\\appcompat-1.6.1\\res\\values-ldltr-v21\\values-ldltr-v21.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

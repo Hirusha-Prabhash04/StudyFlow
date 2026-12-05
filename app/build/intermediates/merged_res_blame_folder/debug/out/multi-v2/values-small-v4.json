@@ -4,7 +4,7 @@
             "outputFile": "com.example.studyflow.app-mergeDebugResources-64:/values-small-v4/values-small-v4.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\hirus\\.gradle\\caches\\8.9\\transforms\\fe50116b4c04f010484052c6aedcd0aa\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
+                    "source": "C:\\Users\\hirus\\.gradle\\caches\\transforms-3\\05d1a4a4fafcf38dc012db60911e2e28\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

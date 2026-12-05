@@ -1,0 +1,13 @@
+R_DEF: Internal format may change without notice
+local
+color accent
+color primary
+color primary_dark
+color white
+string app_name
+string title_ai_assistant
+string title_assignments
+string title_focus_timer
+string title_notes
+string title_timetable
+style Theme.StudyFlow

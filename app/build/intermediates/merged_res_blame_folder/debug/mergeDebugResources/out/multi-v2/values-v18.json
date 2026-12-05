@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.example.studyflow.app-mergeDebugResources-64:/values-v18/values-v18.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\hirus\\.gradle\\caches\\transforms-4\\5f1c42724193481fd76f9996b404fd60\\transformed\\appcompat-1.6.1\\res\\values-v18\\values-v18.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "48",
+                        "endOffsets": "99"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -4,7 +4,7 @@
             "outputFile": "com.example.studyflow.app-mergeDebugResources-64:/values-w320dp-land-v13/values-w320dp-land-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\hirus\\.gradle\\caches\\8.9\\transforms\\fe50116b4c04f010484052c6aedcd0aa\\transformed\\material-1.11.0\\res\\values-w320dp-land-v13\\values-w320dp-land-v13.xml",
+                    "source": "C:\\Users\\hirus\\.gradle\\caches\\transforms-3\\05d1a4a4fafcf38dc012db60911e2e28\\transformed\\material-1.11.0\\res\\values-w320dp-land-v13\\values-w320dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
